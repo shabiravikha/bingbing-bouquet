@@ -1,0 +1,85 @@
+/* Warna utama Bing Bing Bouquet */
+:root {
+    --pink-utama: #d6618f;
+    --pink-gelap: #b8476f;
+    --pink-muda: #fbe8f0;
+}
+
+body {
+    background-color: #fffafc;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar-brand {
+    color: var(--pink-utama) !important;
+}
+
+/* Bagian judul di atas katalog */
+.hero {
+    background: linear-gradient(135deg, var(--pink-muda), #ffffff);
+    padding: 60px 0;
+}
+
+.hero h1 {
+    color: var(--pink-gelap);
+}
+
+.filter-box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Kartu produk */
+.foto-produk {
+    height: 240px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.card {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.card:hover .foto-produk {
+    transform: scale(1.05);
+}
+
+.badge-jenis {
+    background-color: var(--pink-utama);
+}
+
+.harga {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--pink-gelap);
+}
+
+.btn-pink {
+    background-color: var(--pink-utama);
+    color: #ffffff;
+}
+
+.btn-pink:hover {
+    background-color: var(--pink-gelap);
+    color: #ffffff;
+}
+
+footer {
+    background-color: var(--pink-muda);
+    color: var(--pink-gelap);
+}
+
+/* Tampilan di layar HP */
+@media (max-width: 576px) {
+    .hero {
+        padding: 40px 0;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+}
