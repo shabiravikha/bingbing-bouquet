@@ -2,9 +2,9 @@
 
 Website Pemesanan Buket Bunga Online — Proyek UAS Pemrograman Web Dasar
 
-**Nama:** Shabira Vikha Setyanto
-**NIM:** A12.2025.07420
-**Kelas:** A12.6301
+Nama: Shabira Vikha Setyanto
+NIM: A12.2025.07420
+Kelas: A12.6301
 
 ## Deskripsi
 Bing Bing Bouquet adalah website pemesanan buket bunga online. Pengunjung dapat melihat katalog buket (bunga asli, rajut, dan artificial), memfilter berdasarkan jenis bunga dan kategori acara, lalu memesan lewat form. Admin dapat mengelola produk dan pesanan.
@@ -41,3 +41,4 @@ HTML, CSS, JavaScript, PHP, MySQL, Bootstrap 5.3, XAMPP, Git & GitHub
 
 ## Sumber Gambar
 Foto buket diambil dari situs gambar bebas lisensi (Unsplash/Pexels) dan hanya digunakan sebagai data contoh.
+Video latar halaman utama diambil dari Pinterest dan hanya digunakan sebagai contoh untuk keperluan tugas.

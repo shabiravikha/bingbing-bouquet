@@ -280,3 +280,77 @@ footer a {
 .tabel-pesanan .pilih-status {
     min-width: 110px;
 }
+
+/* Halaman login admin */
+.halaman-login {
+    background: linear-gradient(135deg, var(--pink-muda), #ffffff);
+}
+
+.ikon-login {
+    font-size: 3rem;
+    color: var(--pink-utama);
+}
+
+.halaman-login a {
+    color: var(--pink-gelap);
+}
+
+/* Bagian judul dengan video latar */
+.hero-video {
+    position: relative;
+    overflow: hidden;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, var(--pink-gelap), var(--pink-utama));
+}
+
+.video-hero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Lapisan warna di atas video supaya tulisan tetap terbaca */
+.lapisan-hero {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(184, 71, 111, 0.75), rgba(214, 97, 143, 0.45));
+}
+
+.isi-hero {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-video h1,
+.hero-video .lead {
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.hero-video .btn-pink {
+    background-color: #ffffff;
+    color: var(--pink-gelap);
+}
+
+.hero-video .btn-pink:hover {
+    background-color: var(--pink-muda);
+    color: var(--pink-gelap);
+}
+
+/* Video dimatikan untuk pengguna yang mengatur perangkat agar mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+    .video-hero {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-video {
+        min-height: 55vh;
+    }
+}

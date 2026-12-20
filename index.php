@@ -10,8 +10,14 @@ $judulHalaman = 'Pemesanan Buket Bunga Online';
 require 'partials/header.php';
 ?>
 
-    <section class="hero text-center">
-        <div class="container">
+    <section class="hero hero-video text-center">
+        <!-- Video latar tanpa suara, diputar berulang di belakang judul -->
+        <video class="video-hero" autoplay muted loop playsinline aria-hidden="true">
+            <source src="assets/video/hero.mp4" type="video/mp4">
+        </video>
+        <div class="lapisan-hero"></div>
+
+        <div class="container isi-hero">
             <h1 class="fw-bold">Buket Bunga untuk Setiap Momen</h1>
             <p class="lead mb-4">Bunga asli, rajut, dan artificial untuk wisuda, ulang tahun, anniversary, dan hadiah.</p>
             <a href="#katalog" class="btn btn-pink btn-lg px-4">
