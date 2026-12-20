@@ -14,7 +14,7 @@ Bing Bing Bouquet adalah website pemesanan buket bunga online. Pengunjung dapat 
 - [x] Filter jenis bunga dan kategori acara, pencarian (JavaScript)
 - [x] Popup foto buket (JavaScript)
 - [ ] Form pemesanan dengan request custom jenis bunga dan acara (PHP + validasi dan sanitasi)
-- [ ] Admin: tambah, edit, hapus produk
+- [x] Admin: tambah, edit, hapus produk (dengan upload foto)
 - [ ] Admin: lihat pesanan, ubah status, hapus pesanan
 
 ## Teknologi

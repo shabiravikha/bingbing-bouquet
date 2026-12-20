@@ -164,3 +164,44 @@ footer li {
     color: var(--pink-gelap);
     font-weight: bold;
 }
+
+/* Halaman admin */
+.navbar-admin {
+    background-color: var(--pink-gelap);
+}
+
+.navbar-admin .navbar-brand {
+    color: #ffffff !important;
+}
+
+.kotak-admin {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.foto-tabel {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.preview-gambar {
+    background-color: var(--pink-muda);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+}
+
+.preview-gambar img {
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.breadcrumb a {
+    color: var(--pink-utama);
+}
