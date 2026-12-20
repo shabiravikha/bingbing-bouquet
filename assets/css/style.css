@@ -205,3 +205,78 @@ footer li {
 .breadcrumb a {
     color: var(--pink-utama);
 }
+
+footer a {
+    color: #ffffff;
+}
+
+/* Halaman pemesanan */
+.ringkasan-buket {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ringkasan-buket img {
+    height: 260px;
+    object-fit: cover;
+}
+
+.alert-custom {
+    background-color: var(--pink-muda);
+    color: var(--pink-gelap);
+    border: 1px solid var(--pink-utama);
+}
+
+.ikon-sukses {
+    font-size: 4rem;
+    color: #3aa76d;
+}
+
+.kode-pesanan {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--pink-gelap);
+}
+
+.w-40 {
+    width: 40%;
+}
+
+/* Halaman kelola pesanan */
+.kotak-ringkasan {
+    display: block;
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #555555;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.kotak-ringkasan .angka {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--pink-gelap);
+}
+
+.kotak-ringkasan:hover,
+.kotak-ringkasan.aktif {
+    border-color: var(--pink-utama);
+}
+
+.badge-custom {
+    background-color: #7a5aa8;
+}
+
+.link-wa {
+    color: #1f9d55;
+    text-decoration: none;
+}
+
+.tabel-pesanan .pilih-status {
+    min-width: 110px;
+}

@@ -1,5 +1,5 @@
 <?php
-require_once 'fungsi.php';
+require_once '../config/fungsi.php';
 
 $data = [
     'nama_buket'     => '',

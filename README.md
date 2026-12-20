@@ -13,9 +13,22 @@ Bing Bing Bouquet adalah website pemesanan buket bunga online. Pengunjung dapat 
 - [x] Katalog buket dalam bentuk grid
 - [x] Filter jenis bunga dan kategori acara, pencarian (JavaScript)
 - [x] Popup foto buket (JavaScript)
-- [ ] Form pemesanan dengan request custom jenis bunga dan acara (PHP + validasi dan sanitasi)
+- [x] Form pemesanan dengan request custom jenis bunga dan acara (PHP + validasi dan sanitasi)
 - [x] Admin: tambah, edit, hapus produk (dengan upload foto)
-- [ ] Admin: lihat pesanan, ubah status, hapus pesanan
+- [x] Admin: lihat pesanan, filter status, ubah status, hapus pesanan
+
+## Struktur Folder
+```
+bingbing-bouquet/
+├── admin/          Halaman admin (kelola produk dan pesanan)
+├── assets/         CSS, JavaScript, dan gambar
+├── config/         Koneksi database dan fungsi bersama
+├── partials/       Header dan footer halaman pengunjung
+├── index.php       Katalog buket
+├── pesan.php       Form pemesanan
+├── pesan_sukses.php Ringkasan pesanan setelah dikirim
+└── database.sql    Struktur tabel dan data contoh
+```
 
 ## Teknologi
 HTML, CSS, JavaScript, PHP, MySQL, Bootstrap 5.3, XAMPP, Git & GitHub

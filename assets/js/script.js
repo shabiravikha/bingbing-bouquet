@@ -53,3 +53,39 @@ if (modalElemen) {
         });
     });
 }
+
+// Form pemesanan: tampilkan info custom kalau jenis bunga atau acara berbeda dari katalog
+const formPesanan = document.getElementById('formPesanan');
+
+if (formPesanan) {
+    const pilihJenis = document.getElementById('jenis_bunga_pesanan');
+    const pilihAcara = document.getElementById('acara_pesanan');
+    const infoCustom = document.getElementById('infoCustom');
+
+    const cekCustom = function () {
+        const berbeda = pilihJenis.value !== formPesanan.dataset.jenisAsli
+            || pilihAcara.value !== formPesanan.dataset.acaraAsli;
+        infoCustom.classList.toggle('d-none', !berbeda);
+    };
+
+    pilihJenis.addEventListener('change', cekCustom);
+    pilihAcara.addEventListener('change', cekCustom);
+    cekCustom();
+
+    // Menghitung jumlah karakter ucapan kartu
+    const inputUcapan = document.getElementById('ucapan_kartu');
+    const jumlahUcapan = document.getElementById('jumlahUcapan');
+    const perbaruiUcapan = function () {
+        jumlahUcapan.textContent = inputUcapan.value.length;
+    };
+
+    inputUcapan.addEventListener('input', perbaruiUcapan);
+    perbaruiUcapan();
+
+    // Mencegah pesanan terkirim dua kali karena tombol diklik berulang
+    formPesanan.addEventListener('submit', function () {
+        const tombol = formPesanan.querySelector('button[type="submit"]');
+        tombol.disabled = true;
+        tombol.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Mengirim...';
+    });
+}

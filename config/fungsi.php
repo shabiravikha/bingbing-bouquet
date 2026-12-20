@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../config/koneksi.php';
+require_once __DIR__ . '/koneksi.php';
 
 // Pilihan yang sama dengan ENUM di tabel produk
 const DAFTAR_JENIS = ['Asli', 'Rajut', 'Artificial'];
@@ -115,4 +115,84 @@ function hapusFileGambar($namaFile)
     if ($namaFile !== '' && is_file($path)) {
         unlink($path);
     }
+}
+
+// ---------------------------------------------------------
+// Fungsi untuk pemesanan
+// ---------------------------------------------------------
+
+const DAFTAR_STATUS = ['Diproses', 'Dikirim', 'Selesai'];
+
+// Nomor WhatsApp toko untuk konfirmasi pesanan (format 62, tanpa tanda +)
+const NOMOR_WA_TOKO = '628112790567';
+
+// Menampilkan angka dalam format rupiah, contoh: Rp150.000
+function rupiah($angka)
+{
+    return 'Rp' . number_format((int) $angka, 0, ',', '.');
+}
+
+// Menampilkan tanggal dalam bahasa Indonesia, contoh: 24 Desember 2026
+function tanggalIndonesia($tanggal)
+{
+    $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
+              'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    $waktu = strtotime($tanggal);
+
+    return date('j', $waktu) . ' ' . $bulan[(int) date('n', $waktu)] . ' ' . date('Y', $waktu);
+}
+
+// Membersihkan dan memeriksa isi form pemesanan
+function validasiPesanan(array $input)
+{
+    $data = [
+        'nama_pemesan'        => trim($input['nama_pemesan'] ?? ''),
+        'no_wa'               => preg_replace('/[\s\-]/', '', $input['no_wa'] ?? ''),
+        'tanggal_kirim'       => $input['tanggal_kirim'] ?? '',
+        'jenis_bunga_pesanan' => $input['jenis_bunga_pesanan'] ?? '',
+        'acara_pesanan'       => $input['acara_pesanan'] ?? '',
+        'ucapan_kartu'        => trim($input['ucapan_kartu'] ?? ''),
+        'catatan'             => trim($input['catatan'] ?? ''),
+    ];
+    $errors = [];
+
+    if ($data['nama_pemesan'] === '') {
+        $errors[] = 'Nama pemesan wajib diisi.';
+    } elseif (mb_strlen($data['nama_pemesan']) > 80) {
+        $errors[] = 'Nama pemesan maksimal 80 karakter.';
+    }
+
+    // Nomor WA harus diawali 08 atau 628 dan berisi 10-15 angka
+    if (!preg_match('/^(08|628)[0-9]{8,13}$/', $data['no_wa'])) {
+        $errors[] = 'Nomor WhatsApp tidak valid. Contoh: 081234567890.';
+    }
+
+    // Tanggal kirim paling cepat besok dan paling lama 60 hari lagi
+    $tanggal = DateTime::createFromFormat('!Y-m-d', $data['tanggal_kirim']);
+    $besok = new DateTime('tomorrow');
+    $batas = (new DateTime('today'))->modify('+60 days');
+
+    if (!$tanggal || $tanggal->format('Y-m-d') !== $data['tanggal_kirim']) {
+        $errors[] = 'Tanggal kirim wajib diisi.';
+    } elseif ($tanggal < $besok || $tanggal > $batas) {
+        $errors[] = 'Tanggal kirim paling cepat besok dan paling lama 60 hari dari hari ini.';
+    }
+
+    if (!in_array($data['jenis_bunga_pesanan'], DAFTAR_JENIS, true)) {
+        $errors[] = 'Pilih jenis bunga yang tersedia.';
+    }
+
+    if (!in_array($data['acara_pesanan'], DAFTAR_ACARA, true)) {
+        $errors[] = 'Pilih acara yang tersedia.';
+    }
+
+    if (mb_strlen($data['ucapan_kartu']) > 200) {
+        $errors[] = 'Ucapan kartu maksimal 200 karakter.';
+    }
+
+    if (mb_strlen($data['catatan']) > 500) {
+        $errors[] = 'Catatan maksimal 500 karakter.';
+    }
+
+    return [$data, $errors];
 }

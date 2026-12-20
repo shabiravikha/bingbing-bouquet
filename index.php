@@ -1,47 +1,14 @@
 <?php
-require_once 'config/koneksi.php';
+require_once 'config/fungsi.php';
 
 // Mengambil semua produk, yang terbaru tampil paling atas
 $query  = 'SELECT * FROM produk ORDER BY id_produk DESC';
 $hasil  = mysqli_query($koneksi, $query);
 $produk = mysqli_fetch_all($hasil, MYSQLI_ASSOC);
 
-// Daftar pilihan filter, sama dengan isi ENUM di database
-$daftarJenis = ['Asli', 'Rajut', 'Artificial'];
-$daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
+$judulHalaman = 'Pemesanan Buket Bunga Online';
+require 'partials/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bing Bing Bouquet | Pemesanan Buket Bunga Online</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="assets/css/style.css?v=<?= filemtime('assets/css/style.css') ?>" rel="stylesheet">
-</head>
-<body class="d-flex flex-column min-vh-100">
-
-    <header class="sticky-top">
-        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-            <div class="container">
-                <a class="navbar-brand fw-bold" href="index.php">
-                    <i class="bi bi-flower1"></i> Bing Bing Bouquet
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menuUtama">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link active" href="#katalog">Katalog</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#keunggulan">Keunggulan</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#cara-pesan">Cara Memesan</a></li>
-                        <li class="nav-item"><a class="nav-link" href="admin/index.php">Admin</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
 
     <section class="hero text-center">
         <div class="container">
@@ -67,7 +34,7 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
                     <label for="filterJenis" class="form-label">Jenis Bunga</label>
                     <select id="filterJenis" class="form-select">
                         <option value="">Semua Jenis</option>
-                        <?php foreach ($daftarJenis as $jenis): ?>
+                        <?php foreach (DAFTAR_JENIS as $jenis): ?>
                             <option value="<?= $jenis ?>"><?= $jenis ?></option>
                         <?php endforeach; ?>
                     </select>
@@ -76,7 +43,7 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
                     <label for="filterAcara" class="form-label">Kategori Acara</label>
                     <select id="filterAcara" class="form-select">
                         <option value="">Semua Acara</option>
-                        <?php foreach ($daftarAcara as $acara): ?>
+                        <?php foreach (DAFTAR_ACARA as $acara): ?>
                             <option value="<?= $acara ?>"><?= $acara ?></option>
                         <?php endforeach; ?>
                     </select>
@@ -194,35 +161,5 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
         </div>
     </div>
 
-    <footer class="pt-5 pb-3">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-5">
-                    <h2 class="h5 fw-bold"><i class="bi bi-flower1"></i> Bing Bing Bouquet</h2>
-                    <p class="small mb-0">Toko buket bunga online untuk wisuda, ulang tahun, anniversary, dan hadiah. Tersedia bunga asli, rajut, dan artificial.</p>
-                </div>
-                <div class="col-md-4">
-                    <h2 class="h6 fw-bold">Kontak</h2>
-                    <ul class="list-unstyled small mb-0">
-                        <li><i class="bi bi-whatsapp"></i> 0812-0000-0000</li>
-                        <li><i class="bi bi-instagram"></i> @bingbingbouquet</li>
-                        <li><i class="bi bi-geo-alt"></i> Semarang, Jawa Tengah</li>
-                    </ul>
-                </div>
-                <div class="col-md-3">
-                    <h2 class="h6 fw-bold">Jam Operasional</h2>
-                    <ul class="list-unstyled small mb-0">
-                        <li>Senin – Sabtu: 08.00 – 20.00</li>
-                        <li>Minggu: 09.00 – 17.00</li>
-                    </ul>
-                </div>
-            </div>
-            <hr>
-            <p class="text-center small mb-0">&copy; 2026 Bing Bing Bouquet</p>
-        </div>
-    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/script.js?v=<?= filemtime('assets/js/script.js') ?>"></script>
-</body>
-</html>
+<?php require 'partials/footer.php'; ?>

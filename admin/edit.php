@@ -1,5 +1,5 @@
 <?php
-require_once 'fungsi.php';
+require_once '../config/fungsi.php';
 
 $id = (int) ($_GET['id'] ?? 0);
 $produk = ambilProduk($koneksi, $id);

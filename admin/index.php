@@ -1,5 +1,5 @@
 <?php
-require_once 'fungsi.php';
+require_once '../config/fungsi.php';
 
 $hasil = mysqli_query($koneksi, 'SELECT * FROM produk ORDER BY id_produk DESC');
 $produk = mysqli_fetch_all($hasil, MYSQLI_ASSOC);
@@ -10,6 +10,7 @@ $daftarPesan = [
     'edit'   => 'Perubahan produk berhasil disimpan.',
     'hapus'  => 'Produk berhasil dihapus.',
     'gagal'  => 'Produk tidak ditemukan.',
+    'terpakai' => 'Produk tidak bisa dihapus karena masih memiliki pesanan. Hapus pesanannya dulu di menu Kelola Pesanan.',
 ];
 $pesan = $daftarPesan[$_GET['pesan'] ?? ''] ?? null;
 
@@ -29,7 +30,7 @@ require 'layout_atas.php';
         </div>
 
         <?php if ($pesan): ?>
-            <div class="alert <?= ($_GET['pesan'] ?? '') === 'gagal' ? 'alert-danger' : 'alert-success' ?> alert-dismissible fade show">
+            <div class="alert <?= in_array($_GET['pesan'] ?? '', ['gagal', 'terpakai'], true) ? 'alert-danger' : 'alert-success' ?> alert-dismissible fade show">
                 <?= e($pesan) ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>

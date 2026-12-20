@@ -43,3 +43,10 @@ if (inputDeskripsi && jumlahKarakter) {
     inputDeskripsi.addEventListener('input', perbaruiJumlah);
     perbaruiJumlah();
 }
+
+// Status pesanan langsung tersimpan saat pilihan diganti
+document.querySelectorAll('.pilih-status').forEach(function (pilihan) {
+    pilihan.addEventListener('change', function () {
+        pilihan.form.submit();
+    });
+});
