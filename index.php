@@ -18,7 +18,7 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
     <title>Bing Bing Bouquet | Pemesanan Buket Bunga Online</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/style.css?v=<?= filemtime('assets/css/style.css') ?>" rel="stylesheet">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
@@ -180,7 +180,7 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
 
     <!-- Popup untuk melihat foto buket dalam ukuran besar -->
     <div class="modal fade" id="modalFoto" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h3 class="modal-title h5" id="judulModal"></h3>
@@ -223,6 +223,6 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/script.js"></script>
+    <script src="assets/js/script.js?v=<?= filemtime('assets/js/script.js') ?>"></script>
 </body>
 </html>
