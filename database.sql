@@ -49,4 +49,11 @@ INSERT INTO produk (nama_buket, jenis_bunga, kategori_acara, harga, deskripsi, g
 ('Sunflower Crochet', 'Rajut', 'Wisuda', 120000, 'Buket bunga matahari rajut, tahan lama dan tidak layu.', 'sunflower-crochet.jpg'),
 ('Lavender Dream', 'Artificial', 'Ulang Tahun', 95000, 'Buket lavender artificial dengan wrapping ungu pastel.', 'lavender-dream.jpg'),
 ('Red Tulip Love', 'Asli', 'Anniversary', 175000, 'Buket tulip merah segar untuk momen spesial.', 'red-tulip-love.jpg'),
-('Mini Daisy Crochet', 'Rajut', 'Hadiah', 65000, 'Buket mini bunga daisy rajut, pas untuk hadiah kecil.', 'mini-daisy-crochet.jpg');
+('Mini Daisy Crochet', 'Rajut', 'Hadiah', 65000, 'Buket mini bunga daisy rajut, pas untuk hadiah kecil.', 'mini-daisy-crochet.jpg'),
+('Sweet Peony Blush', 'Asli', 'Ulang Tahun', 185000, 'Buket peony pink segar dengan wrapping putih, manis untuk kejutan ulang tahun.', 'sweet-peony-blush.jpg'),
+('White Lily Grace', 'Asli', 'Wisuda', 160000, 'Buket lily putih segar yang elegan untuk merayakan kelulusan.', 'white-lily-grace.jpg'),
+('Tulip Crochet Pastel', 'Rajut', 'Anniversary', 135000, 'Buket tulip rajut warna pastel, tahan lama sebagai kenang-kenangan.', 'tulip-crochet-pastel.jpg'),
+('Rose Crochet Classic', 'Rajut', 'Ulang Tahun', 110000, 'Buket mawar rajut merah klasik yang tidak pernah layu.', 'rose-crochet-classic.jpg'),
+('Baby Breath Cloud', 'Artificial', 'Wisuda', 85000, 'Buket baby breath artificial yang ringan dan cantik untuk foto wisuda.', 'baby-breath-cloud.jpg'),
+('Pink Hydrangea Joy', 'Artificial', 'Hadiah', 99000, 'Buket hydrangea artificial pink, cocok sebagai hadiah dan dekorasi.', 'pink-hydrangea-joy.jpg'),
+('Sunny Gerbera', 'Asli', 'Hadiah', 120000, 'Buket gerbera kuning segar yang ceria untuk memberi semangat.', 'sunny-gerbera.jpg');
