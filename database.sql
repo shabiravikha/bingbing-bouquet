@@ -33,6 +33,8 @@ CREATE TABLE IF NOT EXISTS pesanan (
   no_wa          VARCHAR(20) NOT NULL,
   tanggal_kirim  DATE NOT NULL,
   ucapan_kartu   VARCHAR(200),
+  jenis_bunga_pesanan ENUM('Asli', 'Rajut', 'Artificial') NOT NULL,
+  acara_pesanan  ENUM('Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah') NOT NULL,
   catatan        TEXT,
   status         ENUM('Diproses', 'Dikirim', 'Selesai') DEFAULT 'Diproses',
   dibuat_pada    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -40,11 +42,11 @@ CREATE TABLE IF NOT EXISTS pesanan (
 );
 
 -- ---------------------------------------------------------
--- Data contoh (gambar nanti diganti dengan file di assets/img/produk/)
+-- Data contoh, file gambar ada di assets/img/produk/
 -- ---------------------------------------------------------
 INSERT INTO produk (nama_buket, jenis_bunga, kategori_acara, harga, deskripsi, gambar) VALUES
-('Pink Rose Graduation', 'Asli', 'Wisuda', 150000, 'Buket mawar pink segar dengan baby breath, cocok untuk hadiah wisuda.', 'contoh-1.jpg'),
-('Sunflower Crochet', 'Rajut', 'Wisuda', 120000, 'Buket bunga matahari rajut, tahan lama dan tidak layu.', 'contoh-2.jpg'),
-('Lavender Dream', 'Artificial', 'Ulang Tahun', 95000, 'Buket lavender artificial dengan wrapping ungu pastel.', 'contoh-3.jpg'),
-('Red Tulip Love', 'Asli', 'Anniversary', 175000, 'Buket tulip merah segar untuk momen spesial.', 'contoh-4.jpg'),
-('Mini Daisy Crochet', 'Rajut', 'Hadiah', 65000, 'Buket mini bunga daisy rajut, pas untuk hadiah kecil.', 'contoh-5.jpg');
+('Pink Rose Graduation', 'Asli', 'Wisuda', 150000, 'Buket mawar pink segar dengan baby breath, cocok untuk hadiah wisuda.', 'pink-rose-graduation.jpg'),
+('Sunflower Crochet', 'Rajut', 'Wisuda', 120000, 'Buket bunga matahari rajut, tahan lama dan tidak layu.', 'sunflower-crochet.jpg'),
+('Lavender Dream', 'Artificial', 'Ulang Tahun', 95000, 'Buket lavender artificial dengan wrapping ungu pastel.', 'lavender-dream.jpg'),
+('Red Tulip Love', 'Asli', 'Anniversary', 175000, 'Buket tulip merah segar untuk momen spesial.', 'red-tulip-love.jpg'),
+('Mini Daisy Crochet', 'Rajut', 'Hadiah', 65000, 'Buket mini bunga daisy rajut, pas untuk hadiah kecil.', 'mini-daisy-crochet.jpg');

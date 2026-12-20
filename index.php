@@ -20,7 +20,7 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
@@ -33,7 +33,9 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
                 </button>
                 <div class="collapse navbar-collapse" id="menuUtama">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link active" href="index.php">Katalog</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="#katalog">Katalog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#keunggulan">Keunggulan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#cara-pesan">Cara Memesan</a></li>
                         <li class="nav-item"><a class="nav-link" href="admin/index.php">Admin</a></li>
                     </ul>
                 </div>
@@ -44,11 +46,16 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
     <section class="hero text-center">
         <div class="container">
             <h1 class="fw-bold">Buket Bunga untuk Setiap Momen</h1>
-            <p class="lead mb-0">Bunga asli, rajut, dan artificial untuk wisuda, ulang tahun, anniversary, dan hadiah.</p>
+            <p class="lead mb-4">Bunga asli, rajut, dan artificial untuk wisuda, ulang tahun, anniversary, dan hadiah.</p>
+            <a href="#katalog" class="btn btn-pink btn-lg px-4">
+                <i class="bi bi-flower2"></i> Lihat Katalog
+            </a>
         </div>
     </section>
 
-    <main class="container my-5">
+    <main class="flex-grow-1">
+    <div class="container my-5" id="katalog">
+        <h2 class="judul-bagian text-center mb-4">Katalog Buket</h2>
 
         <section class="filter-box mb-4">
             <div class="row g-3">
@@ -89,13 +96,13 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
                                  class="card-img-top foto-produk"
                                  alt="<?= htmlspecialchars($item['nama_buket']) ?>"
                                  data-deskripsi="<?= htmlspecialchars($item['deskripsi']) ?>"
-                                 onerror="this.src='https://placehold.co/600x450/f8d7e3/8a3b5c?text=Bing+Bing+Bouquet'">
+                                 onerror="this.onerror=null; this.src='assets/img/placeholder.svg'">
                             <div class="card-body d-flex flex-column">
                                 <div class="mb-2">
                                     <span class="badge badge-jenis"><?= htmlspecialchars($item['jenis_bunga']) ?></span>
                                     <span class="badge text-bg-light"><?= htmlspecialchars($item['kategori_acara']) ?></span>
                                 </div>
-                                <h2 class="h5 card-title"><?= htmlspecialchars($item['nama_buket']) ?></h2>
+                                <h3 class="h5 card-title"><?= htmlspecialchars($item['nama_buket']) ?></h3>
                                 <p class="harga mb-3">Rp<?= number_format($item['harga'], 0, ',', '.') ?></p>
                                 <a href="pesan.php?id=<?= (int) $item['id_produk'] ?>" class="btn btn-pink mt-auto">
                                     <i class="bi bi-bag-heart"></i> Pesan Sekarang
@@ -106,8 +113,69 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
                 <?php endforeach; ?>
             </div>
 
-            <p id="pesanKosong" class="text-center text-muted mt-4 d-none">Buket yang kamu cari tidak ditemukan.</p>
+            <div id="pesanKosong" class="pesan-kosong text-center d-none">
+                <i class="bi bi-search-heart"></i>
+                <p class="mb-0">Buket yang kamu cari tidak ditemukan. Coba kata kunci atau filter lain.</p>
+            </div>
         </section>
+    </div>
+
+    <section class="keunggulan py-5" id="keunggulan">
+        <div class="container">
+            <h2 class="judul-bagian text-center mb-4">Kenapa Bing Bing Bouquet?</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="kotak-info h-100">
+                        <i class="bi bi-flower3"></i>
+                        <h3 class="h5 mt-3">Tiga Pilihan Bunga</h3>
+                        <p class="mb-0">Bunga asli yang segar, bunga rajut yang tahan lama, dan bunga artificial yang praktis.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="kotak-info h-100">
+                        <i class="bi bi-calendar-heart"></i>
+                        <h3 class="h5 mt-3">Atur Tanggal Kirim</h3>
+                        <p class="mb-0">Pilih tanggal pengiriman sesuai hari acara supaya buket datang tepat waktu.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="kotak-info h-100">
+                        <i class="bi bi-envelope-paper-heart"></i>
+                        <h3 class="h5 mt-3">Kartu Ucapan Gratis</h3>
+                        <p class="mb-0">Tulis pesan spesialmu, kami sertakan kartu ucapan di setiap buket.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cara-pesan py-5" id="cara-pesan">
+        <div class="container">
+            <h2 class="judul-bagian text-center mb-4">Cara Memesan</h2>
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="nomor-langkah">1</div>
+                    <h3 class="h6 mt-3">Pilih Buket</h3>
+                    <p class="small mb-0">Cari buket di katalog sesuai jenis bunga dan acara.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="nomor-langkah">2</div>
+                    <h3 class="h6 mt-3">Isi Form Pesanan</h3>
+                    <p class="small mb-0">Klik "Pesan Sekarang", lalu isi data dan tanggal kirim.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="nomor-langkah">3</div>
+                    <h3 class="h6 mt-3">Konfirmasi</h3>
+                    <p class="small mb-0">Admin menghubungi lewat WhatsApp untuk konfirmasi pesanan.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="nomor-langkah">4</div>
+                    <h3 class="h6 mt-3">Buket Dikirim</h3>
+                    <p class="small mb-0">Buket diantar sesuai tanggal yang kamu pilih.</p>
+                </div>
+            </div>
+        </div>
+    </section>
     </main>
 
     <!-- Popup untuk melihat foto buket dalam ukuran besar -->
@@ -126,8 +194,32 @@ $daftarAcara = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Hadiah'];
         </div>
     </div>
 
-    <footer class="text-center py-4">
-        <small>&copy; 2026 Bing Bing Bouquet</small>
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <h2 class="h5 fw-bold"><i class="bi bi-flower1"></i> Bing Bing Bouquet</h2>
+                    <p class="small mb-0">Toko buket bunga online untuk wisuda, ulang tahun, anniversary, dan hadiah. Tersedia bunga asli, rajut, dan artificial.</p>
+                </div>
+                <div class="col-md-4">
+                    <h2 class="h6 fw-bold">Kontak</h2>
+                    <ul class="list-unstyled small mb-0">
+                        <li><i class="bi bi-whatsapp"></i> 0812-0000-0000</li>
+                        <li><i class="bi bi-instagram"></i> @bingbingbouquet</li>
+                        <li><i class="bi bi-geo-alt"></i> Semarang, Jawa Tengah</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="h6 fw-bold">Jam Operasional</h2>
+                    <ul class="list-unstyled small mb-0">
+                        <li>Senin – Sabtu: 08.00 – 20.00</li>
+                        <li>Minggu: 09.00 – 17.00</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center small mb-0">&copy; 2026 Bing Bing Bouquet</p>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

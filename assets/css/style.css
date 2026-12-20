@@ -17,7 +17,7 @@ body {
 /* Bagian judul di atas katalog */
 .hero {
     background: linear-gradient(135deg, var(--pink-muda), #ffffff);
-    padding: 60px 0;
+    padding: 80px 0;
 }
 
 .hero h1 {
@@ -68,9 +68,72 @@ body {
     color: #ffffff;
 }
 
-footer {
-    background-color: var(--pink-muda);
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+.judul-bagian {
     color: var(--pink-gelap);
+    font-weight: bold;
+}
+
+/* Kotak saat hasil pencarian kosong, supaya area katalog tidak terlihat kosong */
+.pesan-kosong {
+    background: #ffffff;
+    border: 2px dashed var(--pink-utama);
+    border-radius: 12px;
+    padding: 60px 20px;
+    color: var(--pink-gelap);
+}
+
+.pesan-kosong i {
+    font-size: 3rem;
+}
+
+/* Bagian keunggulan toko */
+.keunggulan {
+    background-color: var(--pink-muda);
+}
+
+.kotak-info {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.kotak-info i {
+    font-size: 2.5rem;
+    color: var(--pink-utama);
+}
+
+/* Bagian langkah cara memesan */
+.nomor-langkah {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: var(--pink-utama);
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+footer {
+    background-color: var(--pink-gelap);
+    color: #ffffff;
+}
+
+footer hr {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+footer li {
+    margin-bottom: 6px;
 }
 
 /* Tampilan di layar HP */
