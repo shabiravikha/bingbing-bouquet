@@ -1,5 +1,8 @@
 <?php
 // Bagian bawah halaman pengunjung
+
+// Nomor WA ditampilkan dari NOMOR_WA_TOKO, contoh: 6281234567890 menjadi 0812-3456-7890
+$nomorTampil = implode('-', str_split('0' . substr(NOMOR_WA_TOKO, 2), 4));
 ?>
     <footer class="pt-5 pb-3">
         <div class="container">
@@ -11,7 +14,7 @@
                 <div class="col-md-4">
                     <h2 class="h6 fw-bold">Kontak</h2>
                     <ul class="list-unstyled small mb-0">
-                        <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/<?= NOMOR_WA_TOKO ?>" target="_blank">0812-0000-0000</a></li>
+                        <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/<?= NOMOR_WA_TOKO ?>" target="_blank"><?= e($nomorTampil) ?></a></li>
                         <li><i class="bi bi-instagram"></i> @bingbingbouquet</li>
                         <li><i class="bi bi-geo-alt"></i> Semarang, Jawa Tengah</li>
                     </ul>
